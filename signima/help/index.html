@@ -4,13 +4,13 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>sigNIMA help | Logic analysis, step by step</title>
-<meta name="description" content="How to use sigNIMA: the analyzers, a capture tab, triggers and Again, the waveforms and cursors, decoders, the decoded list, protocols from sigNIMA-addon, your own decoders, files and settings, with screenshots.">
+<meta name="description" content="How to use sigNIMA: the analyzers, a capture tab, triggers and Again, the waveforms and cursors, analog channels, decoders, the decoded list, protocols from sigNIMA-addon, your own decoders, files and settings, with screenshots.">
 <meta name="author" content="Nima Askari">
 <link rel="canonical" href="https://nimaltd.github.io/signima/help/">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://nimaltd.github.io/signima/help/">
 <meta property="og:title" content="sigNIMA help | Logic analysis, step by step">
-<meta property="og:description" content="How to use sigNIMA: the analyzers, a capture tab, triggers and Again, the waveforms and cursors, decoders, the decoded list, protocols from sigNIMA-addon, your own decoders, files and settings, with screenshots.">
+<meta property="og:description" content="How to use sigNIMA: the analyzers, a capture tab, triggers and Again, the waveforms and cursors, analog channels, decoders, the decoded list, protocols from sigNIMA-addon, your own decoders, files and settings, with screenshots.">
 <meta property="og:image" content="https://nimaltd.github.io/assets/help/signima-capture.png">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#071226">
@@ -25,7 +25,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500&family=Inter:wght@400;500;600&family=Outfit:wght@500;600;700&display=swap" rel="stylesheet">
 <!-- ?v= is the version of the files in /assets: when one of them changes, raise it everywhere in the site at once, site.js too, so that no page is shown with an old copy of one. -->
 <link rel="stylesheet" href="/assets/site.css?v=3">
-<script src="/assets/site.js?v=4" defer></script>
+<script src="/assets/site.js?v=5" defer></script>
 </head>
 <body>
 
@@ -60,11 +60,11 @@
     </nav>
     <div class="nav-tools">
       <button class="icon-btn" id="theme" type="button" aria-label="Switch to the light theme">
-        <svg class="ico ico-sun"><use href="/assets/icons.svg?v=3#i-sun"/></svg><svg class="ico ico-moon"><use href="/assets/icons.svg?v=3#i-moon"/></svg>
+        <svg class="ico ico-sun"><use href="/assets/icons.svg?v=4#i-sun"/></svg><svg class="ico ico-moon"><use href="/assets/icons.svg?v=4#i-moon"/></svg>
       </button>
-      <a class="btn ghost small" href="https://github.com/nimaltd"><svg class="ico"><use href="/assets/icons.svg?v=3#i-github"/></svg><span>GitHub</span></a>
+      <a class="btn ghost small" href="https://github.com/nimaltd"><svg class="ico"><use href="/assets/icons.svg?v=4#i-github"/></svg><span>GitHub</span></a>
       <button class="icon-btn menu-btn" id="menu" type="button" aria-label="Open the menu" aria-expanded="false" aria-controls="nav-links">
-        <svg class="ico"><use href="/assets/icons.svg?v=3#i-menu"/></svg>
+        <svg class="ico"><use href="/assets/icons.svg?v=4#i-menu"/></svg>
       </button>
     </div>
   </div>
@@ -74,10 +74,10 @@
   <section class="hero wrap page-hero" id="top">
     <div class="hero-text">
       <h1>sigNIMA <span>help</span></h1>
-      <p class="lead">Every part of sigNIMA, step by step, with what you see on the screen. The screenshots are of a 24 MHz FX2 board on a NUCLEO-H503RB that sends a line on its UART and a PWM, and of a capture file.</p>
+      <p class="lead">Every part of sigNIMA, step by step, with what you see on the screen. The screenshots are of a 24 MHz FX2 board on a NUCLEO-H503RB that sends a line on its UART and a PWM, of a capture file, and of sigrok-cli&#x27;s demo device.</p>
       <div class="ctas">
-        <a class="btn amber" href="/signima/#download"><svg class="ico"><use href="/assets/icons.svg?v=3#i-download"/></svg>Download</a>
-        <a class="btn ghost" href="/signima/">sigNIMA <svg class="ico"><use href="/assets/icons.svg?v=3#i-arrow"/></svg></a>
+        <a class="btn amber" href="/signima/#download"><svg class="ico"><use href="/assets/icons.svg?v=4#i-download"/></svg>Download</a>
+        <a class="btn ghost" href="/signima/">sigNIMA <svg class="ico"><use href="/assets/icons.svg?v=4#i-arrow"/></svg></a>
       </div>
     </div>
   </section>
@@ -92,6 +92,7 @@
         <li><a href="#trigger">Triggers and Again</a></li>
         <li><a href="#waveforms">Waveforms and cursors</a></li>
         <li><a href="#channels">Channels: names and height</a></li>
+        <li><a href="#analog">Analog channels</a></li>
         <li><a href="#decoders">Decoders</a></li>
         <li><a href="#list">The decoded list and Find</a></li>
         <li><a href="#protocols">Protocols from sigNIMA-addon</a></li>
@@ -125,6 +126,7 @@
 <tr><td><b>FX2 boards</b></td><td>The cheap 24 MHz 8-channel boards, the old Saleae Logic, USBee clones and FX2 boards with no EEPROM. sigrok&#x27;s fx2lafw firmware comes with sigNIMA, and goes into the board each time it is plugged in, as PulseView does. Rates from 20 kHz to 24 MHz.</td></tr>
 <tr><td><b>SUMP analyzers</b></td><td>On a serial port: the Open Bench Logic Sniffer, SUMP cores on FPGA boards, and microcontroller boards running SUMP firmware. Every serial port is offered, and nothing is sent to one until <b>Run</b>, when the analyzer must say what it is first. Rates up to 100 MHz, as many samples as its memory holds.</td></tr>
 <tr><td><b>sigrok-cli</b></td><td>Every other analyzer sigrok supports, once <a href="https://sigrok.org/wiki/Downloads">sigrok-cli</a> is installed: DSLogic, Saleae&#x27;s Logic16 and Logic Pro, ASIX SIGMA and more, and Kingst LA and the Raspberry Pi Pico with sigrok&#x27;s newer builds. Its demo device tries sigNIMA with no analyzer at all. sigNIMA finds sigrok-cli in PATH, where its installer puts it, or where the <code>SIGROK_CLI</code> environment variable says.</td></tr>
+<tr><td><b>Raspberry Pi Pico</b></td><td>A Pico or Pico 2 with gusmanb&#x27;s <a href="https://github.com/gusmanb/logicanalyzer">LogicAnalyzer</a> firmware, 6.0 or later: hold BOOTSEL while plugging it in, and copy the <code>.uf2</code> in its release&#x27;s zip for your board to the drive that shows. sigNIMA finds it by the USB ID that firmware gives it, sends nothing to it until <b>Run</b>, and ships none of its firmware. D0 to D20 are GPIO 2 to 22, and D21 to D23 GPIO 26 to 28. Up to 100 MHz, 200 MHz with its turbo firmware, into its own memory: 128 KB on a Pico, 384 KB on a Pico 2.</td></tr>
 </table>
 <p>Capture &gt; Look for analyzers again, or <b>Look again</b> in a capture tab, finds one plugged in after sigNIMA started.</p>
       </section>
@@ -134,19 +136,21 @@
 <p>A capture tab takes from one analyzer. Pick it in <b>Analyzer</b>, then:</p>
 <ul>
 <li><b>Rate</b>: samples a second, as the analyzer has them. A signal wants four samples or more for its shortest pulse.</li>
-<li><b>Length</b>: from 1 ms to a minute, or <b>Until stopped</b>. A SUMP analyzer takes a count of samples instead, and its <b>baud rate</b>.</li>
+<li><b>Length</b>: from 1 ms to a minute, or <b>Until stopped</b>. A SUMP analyzer and a Pico take a count of samples instead, as many as their memory holds; a SUMP analyzer its <b>baud rate</b> too, and a Pico its <b>Channels</b>: the first 8, 16 or 24, fewer for more samples.</li>
+<li><b>Analog</b>, for a sigrok-cli device that has analog channels, takes them too, beside its logic channels. Its capture then comes at the end of the run, so it needs a length.</li>
 <li><b>Show</b>: while it runs, all of the capture, or the newest 1 ms to 10 s as they come. Looking further back, the view stays there, and <kbd>End</kbd> goes back to the newest.</li>
 <li><b>Run</b> (<kbd>F5</kbd>) starts it, and <b>Stop</b> (<kbd>Shift+F5</kbd>) ends it, keeping what came.</li>
 </ul>
 <figure><img src="/assets/help/signima-capture.png" width="1200" height="760" loading="lazy" decoding="async" alt="A capture tab on a 24 MHz FX2 board: 240,000 samples with a trigger on D0 falling, D0 UART TX and D1 PWM, the UART&#x27;s bytes and bits and the PWM&#x27;s pulses and periods in rows under them, cursors A and B 1.451 ms apart with 29 edges between them on D1 PWM, and the pulse under the pointer: high 49.46 µs, a period of 99.42 µs, 10.06 kHz, duty 49.7 %"><figcaption>A capture from a board: UART and PWM decoded, the cursors, and a pulse measured</figcaption></figure>
-<p>A capture from an FX2 board or through sigrok-cli is drawn as it comes, four times a second, the whole of it as it grows unless you zoomed in. The decoders read it once it is done. A SUMP analyzer&#x27;s samples come all at the end, as its memory is read. The line under the tab says how a run goes, and samples the board took that never reached the computer, worked out from the time that passed.</p>
+<p>A capture from an FX2 board or through sigrok-cli, with no analog channels, is drawn as it comes, four times a second, the whole of it as it grows unless you zoomed in. The decoders read it once it is done. A SUMP analyzer&#x27;s and a Pico&#x27;s samples come all at the end, as their memory is read: a Pico&#x27;s a couple of seconds after it starts, as its firmware looks whether it is done every second or two. The line under the tab says how a run goes, and samples the board took that never reached the computer, worked out from the time that passed.</p>
 <p>The tab keeps its analyzer, rate, length, trigger and decoders, and opens the same way next time.</p>
       </section>
       <section id="trigger">
         <h2>Triggers and Again</h2>
 
 <p><b>Trigger</b>, over the waveforms, or Capture &gt; Trigger, shows a button for each channel. Each click goes round what it waits for: rises, falls, either, is high, is low, and any. All the channels set must do so at once, so an edge with levels says the very sample: <code>D0↓ D3=1</code>. <b>None</b> takes the trigger away.</p>
-<p>A tenth of the capture comes from before the trigger. For FX2 boards and sigrok-cli, sigNIMA finds it in the samples as they come, and lets go of what came before while it waits. A SUMP analyzer waits in its own hardware, for levels: its buttons go round high, low and any.</p>
+<p>A tenth of the capture comes from before the trigger. For FX2 boards and sigrok-cli, sigNIMA finds it in the samples as they come, and lets go of what came before while it waits. A SUMP analyzer and a Pico wait in their own hardware, for levels: their buttons go round high, low and any. A Pico triggers on one channel&#x27;s level, or on the levels of channels next to each other among D0 to D15; on a bare Pico, join GPIO 0 and GPIO 1 with a wire for those. A level a channel already has starts it at once.</p>
+<p>With analog channels, each has a button too, and a <b>Level</b> beside them, in its unit: one analog channel rises through it, falls through it, crosses it, is above it or is below it, as <code>A1↑5</code> says, with the logic channels&#x27; conditions. sigrok-cli takes no analog trigger, so sigNIMA looks for it itself: each run takes twice the length, and runs again until the level comes, as a scope waits for its trigger. What comes while sigrok-cli starts again is not seen. A twentieth of the channel&#x27;s swing is its hysteresis, so noise does not set it off.</p>
 <figure><img src="/assets/help/signima-again.png" width="1200" height="760" loading="lazy" decoding="async" alt="The same tab with its trigger shown, D0 falling, and Again on with &#x27;7&#x27; to stop on: Found in run 2, with the UART&#x27;s line, Hello 7, decoded under D0 UART TX"><figcaption>Again: run after run, until the UART says &#x27;7&#x27;</figcaption></figure>
 <p><b>Again</b>, or Capture &gt; Run again and again, starts each run as the last ends, until stopped. The last 20 runs are kept, and picked from the list beside <b>Run</b>. With a text in the box beside it, running again stops at the first run whose decoders find it, and shows it: <code>&#x27;7&#x27;</code> stops at the UART byte 7, and <code>ACK</code> at a packet that says ACK.</p>
       </section>
@@ -167,15 +171,27 @@
 
 <p>Each channel shows its number, then its name, if it has one: <b>D1 UART TX</b>. A file&#x27;s channels keep the names they came with, after their numbers.</p>
 <ul>
-<li><b>Right-click</b> a channel&#x27;s name to name it as you wired it. Enter keeps the name, Esc leaves it as it was, and an empty name takes it away. The names are kept with the tab, written in the files it is saved to, and help Add decoder guess each pin&#x27;s channel.</li>
+<li><b>Right-click</b> a channel&#x27;s name to name it as you wired it. Enter keeps the name, Esc leaves it as it was, and an empty name takes it away. The names are kept with the tab, written in the files it is saved to, and help Add decoder guess each pin&#x27;s channel. An analog channel&#x27;s right-click makes it digital instead, as <a href="#analog">Analog channels</a> says.</li>
 <li><b>Click</b> a channel&#x27;s name to show it double height, and again to show it as it was. View &gt; Double-height signals does all of them.</li>
 </ul>
 <p>The names&#x27; column grows to fit the longest name. The line under the waveforms keeps room for each value, so moving the pointer moves no text.</p>
       </section>
+      <section id="analog">
+        <h2>Analog channels</h2>
+
+<p>A capture can hold analog channels beside the digital ones: from a <code>.sr</code> file, a VCD&#x27;s real variables or a CSV&#x27;s columns of decimals, and from a sigrok-cli device with <b>Analog</b> ticked in its capture tab, such as its demo device&#x27;s waves.</p>
+<figure><img src="/assets/help/signima-analog.png" width="1200" height="760" loading="lazy" decoding="async" alt="A capture tab on sigrok-cli&#x27;s demo device with Analog ticked: the trigger bar with A1 rising through 5 V, D5 to D7, and A0, A1 and A2 three rows high, a square, a sine and a triangle from -10 V to 10 V; cursors A and B 202 µs apart, A1 between them from -10 V to 10 V, mean 115.7 mV, RMS 7.085 V, 50 kHz, and 3.09 V under the pointer"><figcaption>Analog channels: a trigger on A1 rising through 5 V, and A1 measured between the cursors</figcaption></figure>
+<ul>
+<li>Each is drawn three rows high, with its highest, lowest and zero marked: far out, the lowest to highest each pixel holds; close in, a line through its samples, and a dot a sample closer still.</li>
+<li>The <b>pointer</b> reads its value, and between cursors <b>A</b> and <b>B</b> the line under the waveforms has its lowest, highest, mean, RMS and frequency.</li>
+<li><b>Right-click</b> an analog channel&#x27;s name to make it digital at a level: type the level, and Enter keeps it. The new channel, <b>A0 at 1.65 V</b>, takes a twentieth of the swing as hysteresis, is read by decoders as any other, and is made again in every capture of the tab. An empty level takes it away.</li>
+</ul>
+<p>A trigger on an analog channel&#x27;s level is in <a href="#trigger">Triggers and Again</a>.</p>
+      </section>
       <section id="decoders">
         <h2>Decoders</h2>
 
-<p><b>Add decoder</b>, over the waveforms or in the Decode menu, opens the list of protocols. Type to find one, by its name, what it reads or its file: the arrows choose, and Enter adds it. Then pick the channel each of its pins reads, guessed from the channels&#x27; names, and its options.</p>
+<p><b>Add decoder</b>, over the waveforms or in the Decode menu, opens the list of protocols. It lists the protocols first, such as UART, SPI or 1-Wire, then the devices with signals of their own, such as a DHT22, then the components read on top of a protocol, such as an ADS1299 on SPI. Type to find one, by its name, what it reads or its file: the arrows choose, and Enter adds it. Then pick the channel each of its pins reads, guessed from the channels&#x27; names, and its options.</p>
 <figure><img src="/assets/help/signima-decoders.png" width="1200" height="760" loading="lazy" decoding="async" alt="The Add decoder dialog, with a search over the protocols and UART picked: RX on D0 UART TX, and its options, 115200 baud, 8 data bits, no parity, 1 stop bit, LSB first, not inverted, shown as auto; and where your own decoders go"><figcaption>Add decoder: a search, and each protocol with its channels and options</figcaption></figure>
 <p>What a decoder found shows in rows under the waveforms, such as a UART&#x27;s Data, Bits and Errors. Each decoder on the tab is a chip over the waveforms: click it to change it, and <b>×</b> takes it away. A decoder with a problem is red, and says why.</p>
 <p>A decoder can sit on top of another, as a packet on a UART does: pick the one under it in <b>On top of</b>. The decoders run again when the capture or the decoders change, away from the window, and one that takes longer than 30 seconds is stopped.</p>
@@ -191,7 +207,7 @@
         <h2>Protocols from sigNIMA-addon</h2>
 
 <p>The protocols are not built into sigNIMA: they come from <a href="https://github.com/nimaltd/sigNIMA-addon">sigNIMA-addon</a>. The installer holds a copy, which sigNIMA installs the first time it starts, in <code>Documents/sigNIMA/addons</code>.</p>
-<p><b>Decode &gt; Protocols</b> lists each one, with the version installed and the newest on GitHub, to install, update or take out, with no new sigNIMA. Each file is checked against its SHA-256 before it is used. Each protocol says the lowest sigNIMA it works with: one too new for yours is not installed. The status bar says when there are updates.</p>
+<p><b>Decode &gt; Protocols</b> lists each one, in the same three groups, with the version installed and the newest on GitHub, to install, update or take out, with no new sigNIMA. Each file is checked against its SHA-256 before it is used. Each protocol says the lowest sigNIMA it works with: one too new for yours is not installed. The status bar says when there are updates.</p>
       </section>
       <section id="own">
         <h2>Your own decoders</h2>
@@ -227,7 +243,7 @@ frame:
       <section id="files">
         <h2>Files</h2>
 
-<p>sigNIMA opens and saves sigrok&#x27;s <code>.sr</code>, as PulseView and sigrok-cli write it, VCD and CSV. Open one with File &gt; Open capture file (<kbd>Ctrl+O</kbd>), from the Welcome tab, or by dropping it on the window: it opens in a tab of its own, which opens it again next time.</p>
+<p>sigNIMA opens and saves sigrok&#x27;s <code>.sr</code>, as PulseView and sigrok-cli write it, VCD and CSV, with their analog channels: in <code>.sr</code> as PulseView writes them, in VCD as real variables, and in CSV as columns of decimals. Open one with File &gt; Open capture file (<kbd>Ctrl+O</kbd>), from the Welcome tab, or by dropping it on the window: it opens in a tab of its own, which opens it again next time.</p>
 <p>File &gt; Save capture as (<kbd>Ctrl+S</kbd>) writes the capture in front as <code>.sr</code>, VCD or CSV, with the channels&#x27; names. PulseView opens what sigNIMA saves. A VCD says its sample rate as sigrok does, so it comes back exact; a CSV has a row a change, with a <code>Sample</code> column.</p>
       </section>
       <section id="settings">
@@ -259,6 +275,8 @@ frame:
 <li><b>Samples were lost.</b> The board took more than USB carried away: a lower rate, or a USB port of its own, helps. At 24 MHz an FX2 board needs most of a USB 2.0 bus.</li>
 <li><b>sigrok-cli is not found.</b> Install it from <a href="https://sigrok.org/wiki/Downloads">sigrok.org</a>, or set <code>SIGROK_CLI</code> to where it is, and start sigNIMA again.</li>
 <li><b>A SUMP analyzer does not answer.</b> Check its port and baud rate: it must say what it is when asked, before a run starts.</li>
+<li><b>A Pico does not answer, or is not found.</b> It needs LogicAnalyzer&#x27;s firmware 6.0 or later, flashed from <a href="https://github.com/gusmanb/logicanalyzer/releases">its releases</a>; one with any other firmware is not listed.</li>
+<li><b>A Pico never triggers on several channels.</b> On a bare Pico, join GPIO 0 and GPIO 1 with a wire: its pattern triggers need them.</li>
 <li><b>A decoder is red.</b> Its chip says why: a pin with no channel, a rate too low for the protocol, or a mistake in your own decoder.</li>
 <li><b>Anything else</b>: <a href="https://github.com/nimaltd/sigNIMA/issues/new">ask, or report a bug on GitHub</a>.</li>
 </ul>

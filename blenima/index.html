@@ -25,7 +25,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500&family=Inter:wght@400;500;600&family=Outfit:wght@500;600;700&display=swap" rel="stylesheet">
 <!-- ?v= is the version of the files in /assets: when one of them changes, raise it everywhere in the site at once, site.js too, so that no page is shown with an old copy of one. -->
 <link rel="stylesheet" href="/assets/site.css?v=3">
-<script src="/assets/site.js?v=4" defer></script>
+<script src="/assets/site.js?v=5" defer></script>
 </head>
 <body>
 
@@ -60,11 +60,11 @@
     </nav>
     <div class="nav-tools">
       <button class="icon-btn" id="theme" type="button" aria-label="Switch to the light theme">
-        <svg class="ico ico-sun"><use href="/assets/icons.svg?v=3#i-sun"/></svg><svg class="ico ico-moon"><use href="/assets/icons.svg?v=3#i-moon"/></svg>
+        <svg class="ico ico-sun"><use href="/assets/icons.svg?v=4#i-sun"/></svg><svg class="ico ico-moon"><use href="/assets/icons.svg?v=4#i-moon"/></svg>
       </button>
-      <a class="btn ghost small" href="https://github.com/nimaltd"><svg class="ico"><use href="/assets/icons.svg?v=3#i-github"/></svg><span>GitHub</span></a>
+      <a class="btn ghost small" href="https://github.com/nimaltd"><svg class="ico"><use href="/assets/icons.svg?v=4#i-github"/></svg><span>GitHub</span></a>
       <button class="icon-btn menu-btn" id="menu" type="button" aria-label="Open the menu" aria-expanded="false" aria-controls="nav-links">
-        <svg class="ico"><use href="/assets/icons.svg?v=3#i-menu"/></svg>
+        <svg class="ico"><use href="/assets/icons.svg?v=4#i-menu"/></svg>
       </button>
     </div>
   </div>
@@ -73,13 +73,13 @@
 <main id="main">
   <section class="hero wrap page-hero" id="top">
     <div class="hero-text">
-      <a class="news" href="https://github.com/nimaltd/bleNIMA/blob/main/CHANGELOG.md"><b>Changelog</b><span>What changed in each release</span><svg class="ico"><use href="/assets/icons.svg?v=3#i-arrow"/></svg></a>
+      <a class="news" href="https://github.com/nimaltd/bleNIMA/blob/main/CHANGELOG.md"><b>Changelog</b><span>What changed in each release</span><svg class="ico"><use href="/assets/icons.svg?v=4#i-arrow"/></svg></a>
       <h1>bleNIMA, <span>a Bluetooth LE tester for embedded developers.</span></h1>
       <p class="lead">Scan, connect and test your Bluetooth LE devices with the computer's own Bluetooth, with no dongle to buy: every advert decoded, the GATT table in words, the Zephyr shell over the Nordic UART Service in a real terminal, throughput and latency tests, firmware update over MCUmgr, bleNIMA as a device itself, and Bluetooth mesh: provisioning, configuration and the model clients through a proxy. Free and open source, on Windows, macOS and Linux.</p>
       <div class="ctas">
-        <a class="btn amber" href="#download"><svg class="ico"><use href="/assets/icons.svg?v=3#i-download"/></svg>Download</a>
-        <a class="btn ghost" href="/blenima/help/"><svg class="ico"><use href="/assets/icons.svg?v=3#i-book"/></svg>Help</a>
-        <a class="btn ghost" href="https://github.com/nimaltd/bleNIMA">bleNIMA on GitHub <svg class="ico"><use href="/assets/icons.svg?v=3#i-arrow"/></svg></a>
+        <a class="btn amber" href="#download"><svg class="ico"><use href="/assets/icons.svg?v=4#i-download"/></svg>Download</a>
+        <a class="btn ghost" href="/blenima/help/"><svg class="ico"><use href="/assets/icons.svg?v=4#i-book"/></svg>Help</a>
+        <a class="btn ghost" href="https://github.com/nimaltd/bleNIMA">bleNIMA on GitHub <svg class="ico"><use href="/assets/icons.svg?v=4#i-arrow"/></svg></a>
       </div>
     </div>
   </section>
@@ -106,27 +106,27 @@
       <div class="get" id="download">
         <div class="get-head">
           <h3>Download</h3>
-          <span class="stars" data-repo="bleNIMA"><svg class="ico"><use href="/assets/icons.svg?v=3#i-star"/></svg><span></span></span>
+          <span class="stars" data-repo="bleNIMA"><svg class="ico"><use href="/assets/icons.svg?v=4#i-star"/></svg><span></span></span>
         </div>
         <p>Free, under the Apache License 2.0.</p>
         <ul class="os">
           <li data-os="windows">
             <div><b>Windows</b><span>10 and 11, x64</span></div>
             <div class="os-files">
-              <a class="btn ghost small" data-asset="-setup.exe" href="https://github.com/nimaltd/bleNIMA/releases/latest" aria-label="bleNIMA for Windows, the .exe installer"><svg class="ico"><use href="/assets/icons.svg?v=3#i-download"/></svg>.exe</a>
+              <a class="btn ghost small" data-asset="-setup.exe" href="https://github.com/nimaltd/bleNIMA/releases/latest" aria-label="bleNIMA for Windows, the .exe installer"><svg class="ico"><use href="/assets/icons.svg?v=4#i-download"/></svg>.exe</a>
               <a class="btn ghost small" data-asset=".msi" href="https://github.com/nimaltd/bleNIMA/releases/latest" aria-label="bleNIMA for Windows, the .msi installer">.msi</a>
             </div>
           </li>
           <li data-os="mac">
             <div><b>macOS</b><span>Apple Silicon and Intel</span></div>
             <div class="os-files">
-              <a class="btn ghost small" data-asset=".dmg" href="https://github.com/nimaltd/bleNIMA/releases/latest" aria-label="bleNIMA for macOS, the .dmg"><svg class="ico"><use href="/assets/icons.svg?v=3#i-download"/></svg>.dmg</a>
+              <a class="btn ghost small" data-asset=".dmg" href="https://github.com/nimaltd/bleNIMA/releases/latest" aria-label="bleNIMA for macOS, the .dmg"><svg class="ico"><use href="/assets/icons.svg?v=4#i-download"/></svg>.dmg</a>
             </div>
           </li>
           <li data-os="linux">
             <div><b>Linux</b><span>x64, with BlueZ</span></div>
             <div class="os-files">
-              <a class="btn ghost small" data-asset=".AppImage" href="https://github.com/nimaltd/bleNIMA/releases/latest" aria-label="bleNIMA for Linux, the AppImage"><svg class="ico"><use href="/assets/icons.svg?v=3#i-download"/></svg>.AppImage</a>
+              <a class="btn ghost small" data-asset=".AppImage" href="https://github.com/nimaltd/bleNIMA/releases/latest" aria-label="bleNIMA for Linux, the AppImage"><svg class="ico"><use href="/assets/icons.svg?v=4#i-download"/></svg>.AppImage</a>
               <a class="btn ghost small" data-asset=".deb" href="https://github.com/nimaltd/bleNIMA/releases/latest" aria-label="bleNIMA for Linux, the .deb package">.deb</a>
               <a class="btn ghost small" data-asset=".rpm" href="https://github.com/nimaltd/bleNIMA/releases/latest" aria-label="bleNIMA for Linux, the .rpm package">.rpm</a>
             </div>
@@ -151,17 +151,17 @@
   <section class="wrap sect" id="features">
     <div class="shead"><span class="n">02</span><h2>What it does</h2></div>
     <ul class="features" aria-label="What bleNIMA does">
-      <li><svg class="ico"><use href="/assets/icons.svg?v=3#i-activity"/></svg><div><b>A scanner that shows it all</b><span>Every device the computer hears, its adverts in words and in bytes, the scan response apart, iBeacon, Eddystone and AltBeacon read out, RSSI over time, filters, favourites and CSV.</span></div></li>
-      <li><svg class="ico"><use href="/assets/icons.svg?v=3#i-binary"/></svg><div><b>The GATT table in words</b><span>Names for 4000 companies and the standard UUIDs, and values in words: Heart Rate, Blood Pressure, Glucose, Cycling Power, Current Time and many more, the descriptors too.</span></div></li>
-      <li><svg class="ico"><use href="/assets/icons.svg?v=3#i-gauge"/></svg><div><b>Read, write, notify, plot</b><span>In hex, text or any number format, with forms for the standard values such as setting the time or an alert, and a live plot of what comes.</span></div></li>
-      <li><svg class="ico"><use href="/assets/icons.svg?v=3#i-cpu"/></svg><div><b>The device at a glance</b><span>Its name, battery, maker, model, serial and firmware, read by themselves when it connects.</span></div></li>
-      <li><svg class="ico"><use href="/assets/icons.svg?v=3#i-terminal"/></svg><div><b>A terminal</b><span>The Zephyr shell over the Nordic UART Service, or any write and notify pair, in a real terminal, as in terNIMA.</span></div></li>
-      <li><svg class="ico"><use href="/assets/icons.svg?v=3#i-check"/></svg><div><b>Tests with a report</b><span>Throughput with lost packets, latency, connection soak tests, and send-and-expect scripts with a pass or fail report.</span></div></li>
-      <li><svg class="ico"><use href="/assets/icons.svg?v=3#i-download"/></svg><div><b>Firmware update over MCUmgr</b><span>For Zephyr and nRF Connect SDK: the image slots, test, confirm and erase, and an update that uploads, resets and confirms in one go.</span></div></li>
-      <li><svg class="ico"><use href="/assets/icons.svg?v=3#i-network"/></svg><div><b>bleNIMA as a device</b><span>An advertiser and a GATT server, from 22 presets or your own services, with live values, to test a phone app or a central's firmware. On Windows.</span></div></li>
-      <li><svg class="ico"><use href="/assets/icons.svg?v=3#i-layers"/></svg><div><b>Bluetooth mesh</b><span>Provision devices over PB-GATT with any OOB method, then read their composition, give them keys, bind, publish and subscribe, and talk to their models through a proxy.</span></div></li>
-      <li><svg class="ico"><use href="/assets/icons.svg?v=3#i-lock"/></svg><div><b>Pairing and bonds</b><span>Pair and unpair, and the bonded devices, with Windows asking for the passkey itself.</span></div></li>
-      <li><svg class="ico"><use href="/assets/icons.svg?v=3#i-sliders"/></svg><div><b>The link, as it is</b><span>The MTU, the PHY and the connection parameters, with a preset to ask for; active or passive scans, and the Coded PHY where the adapter has it.</span></div></li>
+      <li><svg class="ico"><use href="/assets/icons.svg?v=4#i-activity"/></svg><div><b>A scanner that shows it all</b><span>Every device the computer hears, its adverts in words and in bytes, the scan response apart, iBeacon, Eddystone and AltBeacon read out, RSSI over time, filters, favourites and CSV.</span></div></li>
+      <li><svg class="ico"><use href="/assets/icons.svg?v=4#i-binary"/></svg><div><b>The GATT table in words</b><span>Names for 4000 companies and the standard UUIDs, and values in words: Heart Rate, Blood Pressure, Glucose, Cycling Power, Current Time and many more, the descriptors too.</span></div></li>
+      <li><svg class="ico"><use href="/assets/icons.svg?v=4#i-gauge"/></svg><div><b>Read, write, notify, plot</b><span>In hex, text or any number format, with forms for the standard values such as setting the time or an alert, and a live plot of what comes.</span></div></li>
+      <li><svg class="ico"><use href="/assets/icons.svg?v=4#i-cpu"/></svg><div><b>The device at a glance</b><span>Its name, battery, maker, model, serial and firmware, read by themselves when it connects.</span></div></li>
+      <li><svg class="ico"><use href="/assets/icons.svg?v=4#i-terminal"/></svg><div><b>A terminal</b><span>The Zephyr shell over the Nordic UART Service, or any write and notify pair, in a real terminal, as in terNIMA.</span></div></li>
+      <li><svg class="ico"><use href="/assets/icons.svg?v=4#i-check"/></svg><div><b>Tests with a report</b><span>Throughput with lost packets, latency, connection soak tests, and send-and-expect scripts with a pass or fail report.</span></div></li>
+      <li><svg class="ico"><use href="/assets/icons.svg?v=4#i-download"/></svg><div><b>Firmware update over MCUmgr</b><span>For Zephyr and nRF Connect SDK: the image slots, test, confirm and erase, and an update that uploads, resets and confirms in one go.</span></div></li>
+      <li><svg class="ico"><use href="/assets/icons.svg?v=4#i-network"/></svg><div><b>bleNIMA as a device</b><span>An advertiser and a GATT server, from 22 presets or your own services, with live values, to test a phone app or a central's firmware. On Windows.</span></div></li>
+      <li><svg class="ico"><use href="/assets/icons.svg?v=4#i-layers"/></svg><div><b>Bluetooth mesh</b><span>Provision devices over PB-GATT with any OOB method, then read their composition, give them keys, bind, publish and subscribe, and talk to their models through a proxy.</span></div></li>
+      <li><svg class="ico"><use href="/assets/icons.svg?v=4#i-lock"/></svg><div><b>Pairing and bonds</b><span>Pair and unpair, and the bonded devices, with Windows asking for the passkey itself.</span></div></li>
+      <li><svg class="ico"><use href="/assets/icons.svg?v=4#i-sliders"/></svg><div><b>The link, as it is</b><span>The MTU, the PHY and the connection parameters, with a preset to ask for; active or passive scans, and the Coded PHY where the adapter has it.</span></div></li>
     </ul>
   </section>
 </main>
