@@ -1,0 +1,180 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>sigNIMA | A logic analyzer app for embedded developers</title>
+<meta name="description" content="sigNIMA, a logic analyzer app for embedded developers: FX2 boards with sigrok's fx2lafw, SUMP analyzers and every analyzer sigrok-cli supports, triggers, runs again and again until a decoder finds a text, and UART, SPI, QSPI, I2C, I2S, CAN FD, USB, SWD, JTAG and more decoded, on Windows, macOS and Linux. Free and open source.">
+<meta name="author" content="Nima Askari">
+<link rel="canonical" href="https://nimaltd.github.io/signima/">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://nimaltd.github.io/signima/">
+<meta property="og:title" content="sigNIMA | A logic analyzer app for embedded developers">
+<meta property="og:description" content="sigNIMA, a logic analyzer app for embedded developers: FX2 boards with sigrok's fx2lafw, SUMP analyzers and every analyzer sigrok-cli supports, triggers, runs again and again until a decoder finds a text, and UART, SPI, QSPI, I2C, I2S, CAN FD, USB, SWD, JTAG and more decoded, on Windows, macOS and Linux. Free and open source.">
+<meta property="og:image" content="https://nimaltd.github.io/assets/help/signima-capture.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#071226">
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<script>
+  /* Before anything is drawn, so the page never flashes the other theme. */
+  document.documentElement.classList.add("js");
+  try { var t = localStorage.getItem("theme"); if (t === "light" || t === "dark") document.documentElement.dataset.theme = t; } catch (e) {}
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500&family=Inter:wght@400;500;600&family=Outfit:wght@500;600;700&display=swap" rel="stylesheet">
+<!-- ?v= is the version of the files in /assets: when one of them changes, raise it everywhere in the site at once, site.js too, so that no page is shown with an old copy of one. -->
+<link rel="stylesheet" href="/assets/site.css?v=3">
+<script src="/assets/site.js?v=4" defer></script>
+</head>
+<body>
+
+<a class="skip" href="#main">Skip to the content</a>
+<svg class="faravahar" viewBox="150 90 700 380" aria-hidden="true" focusable="false"><use href="/assets/faravahar.svg?v=3#faravahar"/></svg>
+
+<!-- The same header is on every page: a change to the menu goes into each. -->
+<header class="nav">
+  <div class="wrap nav-row">
+    <a class="logo" href="/" aria-label="NimaLTD, the home page">
+      <svg class="mark" viewBox="0 0 32 32" aria-hidden="true" focusable="false">
+        <path class="mark-pins" d="M11 2v4M16 2v4M21 2v4M11 26v4M16 26v4M21 26v4M2 11h4M2 16h4M2 21h4M26 11h4M26 16h4M26 21h4"/>
+        <rect class="mark-body" x="6" y="6" width="20" height="20" rx="4"/>
+        <rect class="mark-die" x="10" y="10" width="12" height="12" rx="2"/>
+        <path class="mark-n" d="M13.6 19.2v-6.4l4.8 6.4v-6.4"/>
+      </svg>
+      <span class="word">Nima<em>LTD</em></span>
+    </a>
+    <nav class="nav-links" id="nav-links" aria-label="Site">
+      <details class="menu-products current">
+        <summary>Products</summary>
+        <ul class="menu-products-list">
+          <li><a href="/ternima/"><b>terNIMA</b><span>A terminal for embedded developers</span></a></li>
+          <li><a href="/libnima/"><b>libNIMA</b><span>A library into any project, from a window or a command</span></a></li>
+          <li><a href="/blenima/"><b>bleNIMA</b><span>A Bluetooth LE tester for embedded developers</span></a></li>
+          <li><a href="/netnima/"><b>netNIMA</b><span>A network tester for embedded developers</span></a></li>
+          <li><a href="/signima/" aria-current="page"><b>sigNIMA</b><span>A logic analyzer app for embedded developers</span></a></li>
+        </ul>
+      </details>
+      <a href="/libraries/">Libraries</a>
+      <a href="/#support">Support</a>
+    </nav>
+    <div class="nav-tools">
+      <button class="icon-btn" id="theme" type="button" aria-label="Switch to the light theme">
+        <svg class="ico ico-sun"><use href="/assets/icons.svg?v=3#i-sun"/></svg><svg class="ico ico-moon"><use href="/assets/icons.svg?v=3#i-moon"/></svg>
+      </button>
+      <a class="btn ghost small" href="https://github.com/nimaltd"><svg class="ico"><use href="/assets/icons.svg?v=3#i-github"/></svg><span>GitHub</span></a>
+      <button class="icon-btn menu-btn" id="menu" type="button" aria-label="Open the menu" aria-expanded="false" aria-controls="nav-links">
+        <svg class="ico"><use href="/assets/icons.svg?v=3#i-menu"/></svg>
+      </button>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+  <section class="hero wrap page-hero" id="top">
+    <div class="hero-text">
+      <a class="news" href="https://github.com/nimaltd/sigNIMA/blob/main/CHANGELOG.md"><b>Changelog</b><span>What changed in each release</span><svg class="ico"><use href="/assets/icons.svg?v=3#i-arrow"/></svg></a>
+      <h1>sigNIMA, <span>a logic analyzer app for embedded developers.</span></h1>
+      <p class="lead">Capture your board&#x27;s signals with the logic analyzer you already have, with the firmware it already uses: the cheap 24 MHz FX2 boards, SUMP analyzers on a serial port, and every analyzer sigrok supports. Triggers, a capture drawn as it comes, runs again and again until a decoder finds a text, sixteen protocols from UART to CAN FD, USB and the ADS1299, and your own in a few lines of YAML. Free and open source, on Windows, macOS and Linux.</p>
+      <div class="ctas">
+        <a class="btn amber" href="#download"><svg class="ico"><use href="/assets/icons.svg?v=3#i-download"/></svg>Download</a>
+        <a class="btn ghost" href="/signima/help/"><svg class="ico"><use href="/assets/icons.svg?v=3#i-book"/></svg>Help</a>
+        <a class="btn ghost" href="https://github.com/nimaltd/sigNIMA">sigNIMA on GitHub <svg class="ico"><use href="/assets/icons.svg?v=3#i-arrow"/></svg></a>
+      </div>
+    </div>
+  </section>
+
+  <section class="wrap sect" id="get">
+    <div class="shead"><span class="n">01</span><h2>See it, and get it</h2></div>
+    <div class="tn">
+      <figure class="shot" id="shots" aria-roledescription="carousel" aria-label="sigNIMA, from a capture to its decoders">
+        <div class="slides">
+          <img class="slide on" src="/assets/help/signima-capture.png" width="1200" height="760" loading="lazy" data-caption="A capture from a board: UART and PWM decoded, the cursors, and a pulse measured" alt="A capture tab on a 24 MHz FX2 board: 240,000 samples with a trigger on D0 falling, D0 UART TX and D1 PWM, the UART&#x27;s bytes and bits and the PWM&#x27;s pulses and periods in rows under them, cursors A and B 1.451 ms apart with 29 edges between them on D1 PWM, and the pulse under the pointer: high 49.46 µs, a period of 99.42 µs, 10.06 kHz, duty 49.7 %">
+          <img class="slide" src="/assets/help/signima-again.png" width="1200" height="760" loading="lazy" data-caption="Again: run after run, until the UART says &#x27;7&#x27;" alt="The same tab with its trigger shown, D0 falling, and Again on with &#x27;7&#x27; to stop on: Found in run 2, with the UART&#x27;s line, Hello 7, decoded under D0 UART TX">
+          <img class="slide" src="/assets/help/signima-file.png" width="1200" height="760" loading="lazy" data-caption="A capture file: a text found, and the decoded list under the waveforms" alt="sensor-board.sr, 100,000,000 samples at 24 MHz, with UART on D1 UART TX and PWM on D2 PWM: &#x27;H&#x27; found, 1 of 1261, the UART&#x27;s text in its row, and the decoded list below with each byte and its time">
+          <img class="slide" src="/assets/help/signima-decoders.png" width="1200" height="760" loading="lazy" data-caption="Add decoder: a search, and each protocol with its channels and options" alt="The Add decoder dialog, with a search over the protocols and UART picked: RX on D0 UART TX, and its options, 115200 baud, 8 data bits, no parity, 1 stop bit, LSB first, not inverted, shown as auto; and where your own decoders go">
+          <img class="slide" src="/assets/help/signima-welcome.png" width="1200" height="760" loading="lazy" data-caption="The Welcome tab: the analyzer plugged in, sigrok-cli, files and decoders" alt="sigNIMA&#x27;s Welcome tab: its logo and version 1.0.0, its GitHub, help and plan addresses, the Saleae Logic clone plugged in, sigrok-cli not found and what it brings, what it opens and decodes, and the donate cards">
+        </div>
+        <figcaption>
+          <span class="slide-caption">A capture from a board: UART and PWM decoded, the cursors, and a pulse measured</span>
+          <span class="slide-tools"></span>
+        </figcaption>
+      </figure>
+
+      <div class="get" id="download">
+        <div class="get-head">
+          <h3>Download</h3>
+          <span class="stars" data-repo="sigNIMA"><svg class="ico"><use href="/assets/icons.svg?v=3#i-star"/></svg><span></span></span>
+        </div>
+        <p>Free, under the Apache License 2.0.</p>
+        <ul class="os">
+          <li data-os="windows">
+            <div><b>Windows</b><span>10 and 11, x64</span></div>
+            <div class="os-files">
+              <a class="btn ghost small" data-asset="-setup.exe" href="https://github.com/nimaltd/sigNIMA/releases/latest" aria-label="sigNIMA for Windows, the .exe installer"><svg class="ico"><use href="/assets/icons.svg?v=3#i-download"/></svg>.exe</a>
+              <a class="btn ghost small" data-asset=".msi" href="https://github.com/nimaltd/sigNIMA/releases/latest" aria-label="sigNIMA for Windows, the .msi installer">.msi</a>
+            </div>
+          </li>
+          <li data-os="mac">
+            <div><b>macOS</b><span>Apple Silicon and Intel</span></div>
+            <div class="os-files">
+              <a class="btn ghost small" data-asset=".dmg" href="https://github.com/nimaltd/sigNIMA/releases/latest" aria-label="sigNIMA for macOS, the .dmg"><svg class="ico"><use href="/assets/icons.svg?v=3#i-download"/></svg>.dmg</a>
+            </div>
+          </li>
+          <li data-os="linux">
+            <div><b>Linux</b><span>x64</span></div>
+            <div class="os-files">
+              <a class="btn ghost small" data-asset=".AppImage" href="https://github.com/nimaltd/sigNIMA/releases/latest" aria-label="sigNIMA for Linux, the AppImage"><svg class="ico"><use href="/assets/icons.svg?v=3#i-download"/></svg>.AppImage</a>
+              <a class="btn ghost small" data-asset=".deb" href="https://github.com/nimaltd/sigNIMA/releases/latest" aria-label="sigNIMA for Linux, the .deb package">.deb</a>
+              <a class="btn ghost small" data-asset=".rpm" href="https://github.com/nimaltd/sigNIMA/releases/latest" aria-label="sigNIMA for Linux, the .rpm package">.rpm</a>
+            </div>
+          </li>
+        </ul>
+        <p>The same on all three. An FX2 board needs the WinUSB driver on Windows and a udev rule on Linux, as for PulseView: the <a href="/signima/help/#start">help</a> says how. The other analyzers come through <a href="https://sigrok.org/wiki/Downloads">sigrok-cli</a>, a download of its own.</p>
+        <details class="unsigned">
+          <summary>Not signed yet: opening it the first time</summary>
+          <ul>
+            <li><b>Windows</b> may say "Windows protected your PC": click <b>More info</b>, then <b>Run anyway</b>.</li>
+            <li><b>macOS</b> may say the app is damaged or cannot be checked: move it to Applications, then run <code>xattr -cr /Applications/sigNIMA.app</code> in Terminal.</li>
+            <li><b>Linux</b>: make the AppImage runnable with <code>chmod +x</code>.</li>
+          </ul>
+        </details>
+        <div class="links">
+          <a href="https://github.com/nimaltd/sigNIMA/releases/latest">Every file, and the notes</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="wrap sect" id="features">
+    <div class="shead"><span class="n">02</span><h2>What it does</h2></div>
+    <ul class="features" aria-label="What sigNIMA does">
+      <li><svg class="ico"><use href="/assets/icons.svg?v=3#i-cpu"/></svg><div><b>The analyzers you have</b><span>FX2 boards, the 24 MHz 8-channel clones, the old Saleae Logic, USBee and boards with no EEPROM, with sigrok&#x27;s fx2lafw, which comes with sigNIMA; and SUMP analyzers on a serial port: the Open Bench Logic Sniffer, FPGA cores and microcontroller firmwares.</span></div></li>
+      <li><svg class="ico"><use href="/assets/icons.svg?v=3#i-layers"/></svg><div><b>Every analyzer sigrok has</b><span>Through sigrok-cli, when it is installed: DSLogic, Saleae&#x27;s Logic16 and Logic Pro, ASIX SIGMA and more, Kingst LA and the Raspberry Pi Pico with sigrok&#x27;s newer builds, and its demo device, to try sigNIMA with no analyzer at all.</span></div></li>
+      <li><svg class="ico"><use href="/assets/icons.svg?v=3#i-play"/></svg><div><b>Drawn as it comes</b><span>A capture from an FX2 board or sigrok-cli shows from the start of the run, four times a second, all of it or the newest seconds, for a length or until stopped.</span></div></li>
+      <li><svg class="ico"><use href="/assets/icons.svg?v=3#i-activity"/></svg><div><b>Triggers</b><span>Each channel rises, falls, either, is high or is low, all at once, with a tenth of the capture from before it: in software for FX2 boards and sigrok-cli, in a SUMP analyzer&#x27;s own hardware.</span></div></li>
+      <li><svg class="ico"><use href="/assets/icons.svg?v=3#i-history"/></svg><div><b>Again and again</b><span>Each run follows the last, the last 20 are kept, and it stops at the first run whose decoders find a text.</span></div></li>
+      <li><svg class="ico"><use href="/assets/icons.svg?v=3#i-gauge"/></svg><div><b>Quick on a billion samples</b><span>From the whole capture down to single samples: cursors with the time, frequency and edges between them, and each pulse&#x27;s width, period and duty cycle.</span></div></li>
+      <li><svg class="ico"><use href="/assets/icons.svg?v=3#i-sliders"/></svg><div><b>Channels as you wired them</b><span>A name for each channel, after its number: &quot;D1 UART TX&quot;. Signals shown double height, one or all.</span></div></li>
+      <li><svg class="ico"><use href="/assets/icons.svg?v=3#i-binary"/></svg><div><b>Sixteen protocols</b><span>UART, SPI, QSPI, I2C, I2S, CAN and CAN FD, USB low and full speed, SWD, JTAG, 1-Wire, DHT11 and DHT22, WS2812, PWM and servo, Manchester, Modbus RTU and TI&#x27;s ADS1299, one on top of another.</span></div></li>
+      <li><svg class="ico"><use href="/assets/icons.svg?v=3#i-download"/></svg><div><b>Updated from inside it</b><span>The protocols come from sigNIMA-addon: Decode &gt; Protocols updates them with no new sigNIMA, each file checked against its SHA-256.</span></div></li>
+      <li><svg class="ico"><use href="/assets/icons.svg?v=3#i-source"/></svg><div><b>Your own protocols</b><span>A packet on UART, SPI, I2C or CAN in a few lines of YAML or JSON, with CRCs, bit fields and an ADC&#x27;s codes in µV, or any decoder in JavaScript, such as a chip on SPI, read again as soon as it is saved.</span></div></li>
+      <li><svg class="ico"><use href="/assets/icons.svg?v=3#i-terminal"/></svg><div><b>The decoded list</b><span>Every value decoded, with its time: searched, clicked to show it in the waveforms, and saved as CSV.</span></div></li>
+      <li><svg class="ico"><use href="/assets/icons.svg?v=3#i-copy"/></svg><div><b>sigrok&#x27;s files</b><span>.sr, VCD and CSV, opened and saved: PulseView opens what sigNIMA saves.</span></div></li>
+    </ul>
+  </section>
+</main>
+
+<footer class="foot">
+  <div class="wrap foot-row">
+    <span>&copy; <span id="year">2026</span> Nima Askari (NimaLTD)</span>
+    <span>terNIMA, libNIMA, bleNIMA, netNIMA, sigNIMA and the libraries under the Apache License 2.0</span>
+  </div>
+</footer>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7024038399630106"
+     crossorigin="anonymous"></script>
+</body>
+</html>
