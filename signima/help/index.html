@@ -91,7 +91,7 @@
         <li><a href="#capture">A capture tab</a></li>
         <li><a href="#trigger">Triggers and Again</a></li>
         <li><a href="#waveforms">Waveforms and cursors</a></li>
-        <li><a href="#channels">Channels: names and height</a></li>
+        <li><a href="#channels">Channels: names, height and the view</a></li>
         <li><a href="#analog">Analog channels</a></li>
         <li><a href="#decoders">Decoders</a></li>
         <li><a href="#list">The decoded list and Find</a></li>
@@ -161,18 +161,20 @@
 <ul>
 <li><b>Zoom</b> with the wheel at the pointer, <kbd>+</kbd> and <kbd>-</kbd>, or Zoom in and Zoom out over the waveforms. <kbd>Home</kbd>, or <b>Fit</b>, shows the whole capture, and <kbd>End</kbd> its end.</li>
 <li><b>Move</b> by dragging, with Shift and the wheel, or with the arrow keys.</li>
+<li><b>The scroll bar</b> under the waveforms is the whole capture, and its thumb the part in view: drag the thumb, click beside it to move a page, or turn the wheel over it.</li>
 <li><b>Scroll</b> the rows up and down, when there are more than fit, with the scroll bar or the wheel over the names. The ruler stays on top.</li>
 <li><b>Cursor A</b> with a click, and <b>B</b> with Shift and a click: the line under the waveforms has the time between them, its frequency, and the edges between them on the channel under the pointer. <kbd>Esc</kbd> takes them away.</li>
 <li>The <b>pulse under the pointer</b> is measured: high or low for how long, its period and frequency, and its duty cycle.</li>
 </ul>
       </section>
       <section id="channels">
-        <h2>Channels: names and height</h2>
+        <h2>Channels: names, height and the view</h2>
 
 <p>Each channel shows its number, then its name, if it has one: <b>D1 UART TX</b>. A file&#x27;s channels keep the names they came with, after their numbers.</p>
 <ul>
 <li><b>Right-click</b> a channel&#x27;s name to name it as you wired it. Enter keeps the name, Esc leaves it as it was, and an empty name takes it away. The names are kept with the tab, written in the files it is saved to, and help Add decoder guess each pin&#x27;s channel. An analog channel&#x27;s right-click makes it digital instead, as <a href="#analog">Analog channels</a> says.</li>
 <li><b>Click</b> a channel&#x27;s name to show it double height, and again to show it as it was. View &gt; Double-height signals does all of them.</li>
+<li><b>Channels</b>, over the waveforms, has a tick for each channel, digital and analog: untick one to leave it out of the view, or pick All or None. The decoders still read every channel, and the tab keeps the choice.</li>
 </ul>
 <p>The names&#x27; column grows to fit the longest name. The line under the waveforms keeps room for each value, so moving the pointer moves no text.</p>
       </section>
@@ -208,7 +210,7 @@
 
 <p>The protocols are not built into sigNIMA: they come from <a href="https://github.com/nimaltd/sigNIMA-addon">sigNIMA-addon</a>. The installer holds a copy, which sigNIMA installs the first time it starts, in <code>Documents/sigNIMA/addons</code>.</p>
 <p>There are 55: protocols such as UART, I3C, LIN, USB Power Delivery or J1939; devices with signals of their own, such as an HD44780 LCD or an HX711; and chips read on top of a protocol, such as SPI flash, an SD card, a BME280, an MPU-6050 or a GPS receiver&#x27;s NMEA. Each is in <a href="https://github.com/nimaltd/sigNIMA-addon#-the-protocols">sigNIMA-addon&#x27;s list</a>, with what it reads.</p>
-<p><b>Decode &gt; Protocols</b> lists each one, in the same three groups, with the version installed and the newest on GitHub, to install, update or take out, with no new sigNIMA. Each file is checked against its SHA-256 before it is used. Each protocol says the lowest sigNIMA it works with: one too new for yours is not installed. The status bar says when there are updates.</p>
+<p><b>Decode &gt; Protocols</b> lists each one, in the same three groups, with the version installed and the newest on GitHub, to install, update or take out, with no new sigNIMA. Each file is checked against its SHA-256 before it is used. Each protocol says the lowest sigNIMA it works with: one too new for yours is not installed. <b>Install all</b> installs every protocol you do not have and every update at once. The status bar says when there are updates, and new protocols on sigNIMA-addon.</p>
       </section>
       <section id="own">
         <h2>Your own decoders</h2>
