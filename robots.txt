@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://nimaltd.github.io/sitemap.xml
+Sitemap: https://nimaltd.com/sitemap.xml
