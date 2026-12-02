@@ -219,7 +219,7 @@
 <li><b>Enter</b> picks what Enter sends, and <b>Echo</b> shows what you type, for devices that do not echo it.</li>
 </ul>
 <h3>Copy and paste</h3>
-<p>As in PuTTY: selecting text copies it, and a right-click pastes. <kbd>Ctrl+C</kbd> copies while text is selected, and goes to the device as Ctrl+C when nothing is; <kbd>Ctrl+V</kbd> and <kbd>Shift+Insert</kbd> paste. Settings can turn either mouse action off. Edit &gt; Find (<kbd>Ctrl+Shift+F</kbd>, then <kbd>F3</kbd>) searches the output, and File &gt; Save output as (<kbd>Ctrl+Shift+S</kbd>) saves it.</p>
+<p>As in PuTTY: selecting text copies it, and a right-click pastes. <kbd>Ctrl+C</kbd> copies while text is selected, and goes to the device as Ctrl+C when nothing is; <kbd>Ctrl+V</kbd> and <kbd>Shift+Insert</kbd> paste. Settings can turn either mouse action off. The <a href="#zephyr">Log view</a> copies with the mouse too. Edit &gt; Find (<kbd>Ctrl+Shift+F</kbd>, then <kbd>F3</kbd>) searches the output, and File &gt; Save output as (<kbd>Ctrl+Shift+S</kbd>) saves it.</p>
 <h3>The send box, macros and sequences</h3>
 <p>The send box under the terminal sends a whole line at once: text, which can hold <code>\r</code>, <code>\n</code>, <code>\t</code>, <code>\e</code>, <code>\0</code> and <code>\xHH</code>, or hex bytes such as <code>AA 55 01</code>. <kbd>↑</kbd> and <kbd>↓</kbd> bring back what was sent.</p>
 <figure><img src="/assets/ternima-sequences.png" width="1200" height="760" loading="lazy" decoding="async" alt="The Macros dialog: three macros and a sequence that sends two of them every 2 seconds until it is stopped, with their buttons under the terminal"><figcaption>Macros, and a sequence of them</figcaption></figure>
@@ -242,6 +242,7 @@
 
 <p>View &gt; Log (<kbd>Ctrl+Shift+J</kbd>) lists every received line, with Zephyr's log lines read into time, level and module. The level chips and the module list show or hide lines, the search marks matches or keeps only them, Tools &gt; Highlight rules colors the lines that match, and bookmarks (<kbd>Ctrl+F2</kbd>, then <kbd>F2</kbd> and <kbd>Shift+F2</kbd>) mark lines to come back to.</p>
 <p>A row over the list names the columns: Time, Level, Module and Message. Drag the edge between two names to make the column on its left wider or narrower, so a long module name shows in full; a double-click on the edge makes the column just wide enough for its longest text. Each tab keeps its widths. A module's name has the color of its line's level. <b>Clear</b> and <b>Scroll lock</b> are in the toolbar, as for the terminal: Clear (<kbd>Ctrl+Shift+K</kbd>) forgets the lines, which the plot reads too, and Scroll lock keeps the list still while lines keep coming.</p>
+<p>To copy, drag over text in a line, or double-click a word. Drag from one line to another, or click one and Shift+click another, to take whole lines, as the device sent them; past the top or the bottom, the list scrolls. Selecting copies, if Settings says so. <kbd>Ctrl+C</kbd> and a right-click copy what is selected, and <kbd>Ctrl+A</kbd> selects every line shown. The list stays where it is once text or lines are selected: <b>Latest</b> goes back to the newest line.</p>
       </section>
       <section id="crash">
         <h2>Crash decoding</h2>
@@ -368,7 +369,7 @@ CONFIG_TRACING_PM=n</pre></div>
 <tr><td>Copy, paste, select all</td><td><kbd>Ctrl+Shift+C</kbd> <kbd>Ctrl+Shift+V</kbd> <kbd>Ctrl+Shift+A</kbd></td></tr>
 <tr><td>Find, next, previous</td><td><kbd>Ctrl+Shift+F</kbd> <kbd>F3</kbd> <kbd>Shift+F3</kbd></td></tr>
 <tr><td>Clear the screen</td><td><kbd>Ctrl+Shift+K</kbd></td></tr>
-<tr><td>Hex, Log, Plot, Modbus</td><td><kbd>Ctrl+Shift+H</kbd> <kbd>Ctrl+Shift+J</kbd> <kbd>Ctrl+Shift+G</kbd> <kbd>Ctrl+Shift+M</kbd></td></tr>
+<tr><td>Log, Hex, Plot, Modbus</td><td><kbd>Ctrl+Shift+J</kbd> <kbd>Ctrl+Shift+H</kbd> <kbd>Ctrl+Shift+G</kbd> <kbd>Ctrl+Shift+M</kbd></td></tr>
 <tr><td>Split right, down; the other pane</td><td><kbd>Ctrl+Shift+E</kbd> <kbd>Ctrl+Shift+D</kbd> <kbd>F6</kbd></td></tr>
 <tr><td>Bookmark a line; next, previous</td><td><kbd>Ctrl+F2</kbd> <kbd>F2</kbd> <kbd>Shift+F2</kbd></td></tr>
 <tr><td>Log the tab; save the output</td><td><kbd>Ctrl+Shift+L</kbd> <kbd>Ctrl+Shift+S</kbd></td></tr>
